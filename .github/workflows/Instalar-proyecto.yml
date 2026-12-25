@@ -1,0 +1,52 @@
+name: Instalar proyecto desde ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout con PAT_TOKEN
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+          persist-credentials: true
+
+      - name: Verificar ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="Sombras_del_Destino_Prototype_0.1.zip"
+          if [ ! -f "$ZIP" ]; then
+            echo "::error::No encuentro $ZIP en la raíz del repositorio. Subí el ZIP sin descomprimir y volvé a ejecutar."
+            exit 1
+          fi
+          unzip -t "$ZIP"
+
+      - name: Extraer en la raíz del repositorio
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -o "Sombras_del_Destino_Prototype_0.1.zip" -d .
+          test -f project.godot
+          test -d .github/workflows
+          test -f .github/workflows/android.yml
+          rm "Sombras_del_Destino_Prototype_0.1.zip"
+
+      - name: Guardar archivos en GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No hay cambios para guardar."
+            exit 0
+          fi
+          git commit -m "Instalar proyecto Sombras del Destino"
+          git push
