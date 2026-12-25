@@ -47,3 +47,10 @@ Es una demo temprana, no un juego comercial terminado:
 - La exportación APK todavía debe verificarse en GitHub Actions.
 
 Código de prototipo: MIT. Revisar licencia y créditos antes de distribuir.
+
+
+## Correcciones de compilación (0.1.1)
+- Corregido el valor de `TextureRect.stretch_mode` para Godot 4.3.
+- El workflow instala Godot 4.3, las export templates oficiales, Java 17 y Android SDK.
+- Configura el SDK/Java y un keystore temporal de depuración en el runner.
+- Genera el APK como Artifact de GitHub Actions.
