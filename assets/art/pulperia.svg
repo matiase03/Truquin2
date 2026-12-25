@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520">
+<defs><linearGradient id="w" y2="1"><stop stop-color="#55372c"/><stop offset="1" stop-color="#160f10"/></linearGradient><radialGradient id="lamp"><stop stop-color="#e9b56c" stop-opacity=".7"/><stop offset="1" stop-color="#d58c43" stop-opacity="0"/></radialGradient></defs>
+<rect width="720" height="520" fill="#09090b"/><path d="M35 30H685V440H35Z" fill="url(#w)" stroke="#8a6240" stroke-width="8"/>
+<path d="M60 55H660V270H60Z" fill="#151315" stroke="#a47b50" stroke-width="5"/>
+<path d="M85 80H300V245H85ZM420 80H635V245H420Z" fill="#0a0b0d" stroke="#604630" stroke-width="6"/>
+<path d="M0 440H720V520H0Z" fill="#211512"/><path d="M40 420L680 420L720 520H0Z" fill="#3c261d"/>
+<ellipse cx="360" cy="145" rx="210" ry="170" fill="url(#lamp)"/>
+<path d="M320 30H400L390 72H330Z" fill="#bc8245"/><path d="M350 70Q330 120 350 160Q370 120 350 70" fill="#ffc06c"/>
+<g stroke="#b58b5b" stroke-width="5" fill="none"><path d="M95 295H625M120 310V410M600 310V410M180 295V410M540 295V410"/></g>
+<g fill="#e4c18a" opacity=".75"><circle cx="150" cy="350" r="7"/><circle cx="570" cy="350" r="7"/><circle cx="360" cy="350" r="7"/></g>
+<text x="360" y="390" text-anchor="middle" fill="#d8b47b" font-family="serif" font-size="28" letter-spacing="5">LA ÚLTIMA PULPERÍA</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="500" viewBox="0 0 480 500">
+<defs><radialGradient id="bg"><stop stop-color="#d18a55" stop-opacity=".55"/><stop offset="1" stop-color="#09090b"/></radialGradient></defs>
+<rect width="480" height="500" rx="18" fill="url(#bg)"/>
+<circle cx="240" cy="235" r="178" fill="#08090b" opacity=".6"/>
+<path d="M80 500Q92 330 180 310L300 310Q395 350 410 500Z" fill="#6a3029" stroke="#d18a55" stroke-width="5"/>
+<path d="M172 315Q150 230 180 160Q210 95 280 130Q340 170 316 300L280 350H190Z" fill="#c19a76"/>
+<path d="M145 190Q120 120 190 90Q275 30 350 120L330 195Q275 145 220 160Q180 170 145 190Z" fill="#2a1718" stroke="#d18a55" stroke-width="7"/>
+<path d="M110 190Q230 155 370 195Q260 225 110 190Z" fill="#2a1718" stroke="#d18a55" stroke-width="6"/>
+<path d="M192 225L220 220M265 220L292 225" stroke="#211918" stroke-width="8" stroke-linecap="round"/>
+<path d="M235 235L222 275L255 275" stroke="#694a3a" stroke-width="5" fill="none"/>
+<path d="M205 300Q245 320 280 295" stroke="#3c2020" stroke-width="7" fill="none"/>
+<path d="M180 340L240 410L300 340" fill="none" stroke="#d18a55" stroke-width="12"/>
+<text x="240" y="465" text-anchor="middle" fill="#ead7b5" font-family="serif" font-size="25" letter-spacing="4">LA COLORADA</text>
+</svg>
