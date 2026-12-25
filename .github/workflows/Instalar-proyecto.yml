@@ -1,3 +1,4 @@
+
 name: Instalar proyecto desde ZIP
 
 on:
@@ -9,44 +10,90 @@ permissions:
 jobs:
   install:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout con PAT_TOKEN
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.PAT_TOKEN }}
-          persist-credentials: true
 
-      - name: Verificar ZIP
+      - name: Buscar ZIP
+        id: zip
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="Sombras_del_Destino_Prototype_0.1.zip"
-          if [ ! -f "$ZIP" ]; then
-            echo "::error::No encuentro $ZIP en la raíz del repositorio. Subí el ZIP sin descomprimir y volvé a ejecutar."
+
+          mapfile -d '' FILES < <(
+            find . -maxdepth 1 -type f -iname '*.zip' -print0
+          )
+
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "::error::No hay archivos ZIP en la raíz."
+            ls -la
             exit 1
           fi
+
+          if [ "${#FILES[@]}" -gt 1 ]; then
+            echo "::error::Hay varios ZIP. Dejá solamente uno."
+            printf '%s\n' "${FILES[@]}"
+            exit 1
+          fi
+
+          ZIP="${FILES[0]#./}"
+
+          echo "Archivo encontrado: $ZIP"
           unzip -t "$ZIP"
+          echo "name=$ZIP" >> "$GITHUB_OUTPUT"
 
-      - name: Extraer en la raíz del repositorio
-        shell: bash
+      - name: Validar y descomprimir
+        env:
+          ZIP: ${{ steps.zip.outputs.name }}
         run: |
           set -euo pipefail
-          unzip -o "Sombras_del_Destino_Prototype_0.1.zip" -d .
-          test -f project.godot
-          test -d .github/workflows
-          test -f .github/workflows/android.yml
-          rm "Sombras_del_Destino_Prototype_0.1.zip"
 
-      - name: Guardar archivos en GitHub
-        shell: bash
+          python3 - <<'PY'
+          import zipfile, os, stat
+          from pathlib import PurePosixPath
+
+          zname = os.environ["ZIP"]
+
+          with zipfile.ZipFile(zname) as z:
+              for item in z.infolist():
+                  p = PurePosixPath(item.filename)
+                  mode = item.external_attr >> 16
+
+                  if p.is_absolute() or ".." in p.parts or "\\" in item.filename:
+                      raise Exception("Ruta insegura: " + item.filename)
+
+                  if stat.S_ISLNK(mode):
+                      raise Exception("Enlace simbólico no permitido")
+
+          print("ZIP validado correctamente")
+          PY
+
+          unzip -o "$ZIP" -d .
+
+          if [ ! -f project.godot ]; then
+            echo "::error::No se encontró project.godot en la raíz."
+            ls -la
+            exit 1
+          fi
+
+          rm -- "$ZIP"
+
+      - name: Guardar cambios
         run: |
           set -euo pipefail
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
+
           if git diff --cached --quiet; then
-            echo "No hay cambios para guardar."
+            echo "Sin cambios."
             exit 0
           fi
-          git commit -m "Instalar proyecto Sombras del Destino"
+
+          git commit -m "Instalar proyecto desde ZIP"
           git push
